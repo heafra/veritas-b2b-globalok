@@ -1,0 +1,443 @@
+openapi: 3.1.0
+
+info:
+
+  # Do not change the title, if the title changes, the import paths will be broken
+
+  title: Api
+
+  version: 0.1.0
+
+  description: Veritas B2B Global Payment Gateway API
+
+servers:
+
+  - url: /api
+
+    description: Base API path
+
+tags:
+
+  - name: health
+
+    description: Health operations
+
+  - name: users
+
+    description: User operations
+
+  - name: dashboard
+
+    description: Dashboard operations
+
+  - name: transactions
+
+    description: Transaction operations
+
+  - name: chat
+
+    description: Chat operations
+
+paths:
+
+  /healthz:
+
+    get:
+
+      operationId: healthCheck
+
+      tags: [health]
+
+      summary: Health check
+
+      description: Returns server health status
+
+      responses:
+
+        "200":
+
+          description: Healthy
+
+          content:
+
+            application/json:
+
+              schema:
+
+                $ref: "#/components/schemas/HealthStatus"
+
+
+
+  /users/me:
+
+    get:
+
+      operationId: getMe
+
+      tags: [users]
+
+      summary: Get current authenticated user
+
+      responses:
+
+        "200":
+
+          description: Current user
+
+          content:
+
+            application/json:
+
+              schema:
+
+                $ref: "#/components/schemas/User"
+
+        "401":
+
+          description: Unauthorized
+
+
+
+  /dashboard/summary:
+
+    get:
+
+      operationId: getDashboardSummary
+
+      tags: [dashboard]
+
+      summary: Get dashboard summary
+
+      responses:
+
+        "200":
+
+          description: Dashboard summary
+
+          content:
+
+            application/json:
+
+              schema:
+
+                $ref: "#/components/schemas/DashboardSummary"
+
+        "401":
+
+          description: Unauthorized
+
+
+
+  /transactions:
+
+    get:
+
+      operationId: listTransactions
+
+      tags: [transactions]
+
+      summary: List transactions for current user
+
+      responses:
+
+        "200":
+
+          description: List of transactions
+
+          content:
+
+            application/json:
+
+              schema:
+
+                type: array
+
+                items:
+
+                  $ref: "#/components/schemas/Transaction"
+
+        "401":
+
+          description: Unauthorized
+
+
+
+  /chat/messages:
+
+    get:
+
+      operationId: getChatMessages
+
+      tags: [chat]
+
+      summary: Get chat messages for current user
+
+      responses:
+
+        "200":
+
+          description: List of chat messages
+
+          content:
+
+            application/json:
+
+              schema:
+
+                type: array
+
+                items:
+
+                  $ref: "#/components/schemas/ChatMessage"
+
+        "401":
+
+          description: Unauthorized
+
+    post:
+
+      operationId: sendChatMessage
+
+      tags: [chat]
+
+      summary: Send a chat message
+
+      requestBody:
+
+        required: true
+
+        content:
+
+          application/json:
+
+            schema:
+
+              $ref: "#/components/schemas/ChatMessageInput"
+
+      responses:
+
+        "201":
+
+          description: Message sent
+
+          content:
+
+            application/json:
+
+              schema:
+
+                $ref: "#/components/schemas/ChatMessage"
+
+        "401":
+
+          description: Unauthorized
+
+
+
+components:
+
+  schemas:
+
+    HealthStatus:
+
+      type: object
+
+      properties:
+
+        status:
+
+          type: string
+
+      required:
+
+        - status
+
+
+
+    User:
+
+      type: object
+
+      properties:
+
+        id:
+
+          type: integer
+
+        clerkId:
+
+          type: string
+
+        email:
+
+          type: string
+
+        businessName:
+
+          type: ["string", "null"]
+
+        balance:
+
+          type: string
+
+        isAdmin:
+
+          type: boolean
+
+        createdAt:
+
+          type: string
+
+      required:
+
+        - id
+
+        - clerkId
+
+        - email
+
+        - balance
+
+        - isAdmin
+
+        - createdAt
+
+
+
+    DashboardSummary:
+
+      type: object
+
+      properties:
+
+        balance:
+
+          type: string
+
+        totalDeposits:
+
+          type: string
+
+        totalWithdrawals:
+
+          type: string
+
+      required:
+
+        - balance
+
+        - totalDeposits
+
+        - totalWithdrawals
+
+
+
+    Transaction:
+
+      type: object
+
+      properties:
+
+        id:
+
+          type: integer
+
+        userId:
+
+          type: ["integer", "null"]
+
+        type:
+
+          type: string
+
+        method:
+
+          type: ["string", "null"]
+
+        amount:
+
+          type: string
+
+        status:
+
+          type: string
+
+        createdAt:
+
+          type: string
+
+      required:
+
+        - id
+
+        - type
+
+        - amount
+
+        - status
+
+        - createdAt
+
+
+
+    ChatMessage:
+
+      type: object
+
+      properties:
+
+        id:
+
+          type: integer
+
+        userId:
+
+          type: string
+
+        content:
+
+          type: ["string", "null"]
+
+        imageUrl:
+
+          type: ["string", "null"]
+
+        fromAdmin:
+
+          type: boolean
+
+        createdAt:
+
+          type: string
+
+      required:
+
+        - id
+
+        - userId
+
+        - fromAdmin
+
+        - createdAt
+
+
+
+    ChatMessageInput:
+
+      type: object
+
+      properties:
+
+        content:
+
+          type: ["string", "null"]
+
+        imageUrl:
+
+          type: ["string", "null"]
+
+
+
+
+
+
